@@ -118,6 +118,17 @@
   .row { transition: opacity var(--t-base) var(--ease), background-color var(--t-fast) var(--ease); } .row.dim { opacity: .45; }
   .row:has(> .x):hover { background: var(--hover); }   /* list items with actions */
   .row + .row { box-shadow: inset 0 .5px 0 var(--line); }
+  /* AI provider as cards: the same radio .seg, laid out as a grid; the chosen card gets the accent ring instead of the sliding thumb */
+  .row.stack { flex-direction: column; align-items: stretch; gap: 10px; padding-top: 12px; padding-bottom: 14px; }
+  .seg.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 0; background: none; }
+  .seg.cards::before { display: none; }
+  .seg.cards button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 12px 6px 10px; border-radius: 12px; font-size: 12.5px;
+    background: var(--ctl); box-shadow: inset 0 0 0 .5px var(--line); cursor: pointer; transition: box-shadow var(--t-fast) var(--ease), background var(--t-fast) var(--ease); }
+  .seg.cards button:hover { background: var(--well); }
+  .seg.cards button.on { background: var(--sel); box-shadow: inset 0 0 0 2px var(--accent); }
+  .seg.cards small { font-size: 10.5px; font-weight: 400; color: var(--fg2); }
+  .seg.cards .ci { width: 26px; height: 26px; margin-bottom: 4px; border-radius: 8px; display: grid; place-items: center; font: 700 13px system-ui; font-style: normal;
+    color: rgb(var(--white-rgb)); }
   .row .t { flex: 1; min-width: 0; } .row .t b { display: block; font-weight: 500; }
   .row:has(> .seg) { flex-wrap: wrap; } .row:has(> .seg) > .t { min-width: 150px; }   /* a long translated choice drops below its text instead of squeezing it */
   .row .t span { display: block; color: var(--fg3); font-size: 12px; margin-top: 1px; line-height: 1.35; }
@@ -435,7 +446,7 @@
     <h1>Intelligence</h1>
     <p class="lede" id="brainlede">Acar thinks with Claude, on your Claude plan.</p>
     <div class="group">
-      <div class="row"><div class="t"><b>AI provider</b><span id="clientwhy"></span></div><div class="seg" data-k="client"><button data-v="claude">Claude</button><button data-v="codex">Codex</button><button data-v="devin">Devin</button><button data-v="pi">Pi</button></div></div>
+      <div class="row stack"><div class="t"><b>AI provider</b><span id="clientwhy"></span></div><div class="seg cards" data-k="client"><button data-v="claude"><i class="ci" style="background:rgb(var(--coral-rgb))">C</i>Claude<small>Claude plan</small></button><button data-v="codex"><i class="ci" style="background:rgb(var(--slate-dark-rgb))">X</i>Codex<small>ChatGPT plan</small></button><button data-v="devin"><i class="ci" style="background:rgb(var(--teal-rgb))">D</i>Devin<small>Devin plan</small></button><button data-v="pi"><i class="ci" style="background:rgb(var(--indigo-rgb))">π</i>Pi<small>Cloud or local</small></button></div></div>
       <div class="row" id="clientplan"><div class="t"><b id="planname2">Codex</b><span class="status"><i class="dot" id="pdot2"></i><span id="ptext2">Checking…</span></span></div><button class="btn" data-do="setup" id="pbtn2">Set Up</button></div>
     </div>
     <h3 id="modelsheading">Models</h3>

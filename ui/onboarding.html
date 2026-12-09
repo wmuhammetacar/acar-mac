@@ -1286,22 +1286,25 @@
   paintProv(); go(pages.includes(window.obStart) ? window.obStart : 'welcome');
   reduced.addEventListener('change', () => { orbWake?.(); orbWake = null; welcomeGeneration++; keys().forEach(k => k.classList.remove('down')); clearTimeout(ideaTimer); document.querySelectorAll('.idea').forEach(e => e.classList.remove('hi')); if (!reduced.matches) { setTimeout(press, 1200); if (cur === 'done') ideaTimer = setTimeout(shine, 1600); } if (demos[cur]) playDemo(); });
 
-  // The same orb as the overlay, breathing, on the first and last steps.
+  // The same Acar indicator as the overlay, breathing, on the first and last steps; the symbol in the page's accent.
   try {
     const E = await import(URL.createObjectURL(new Blob([$('orbsrc').textContent], { type: 'text/javascript' })));
     const cv = $('orb'), ctx = cv.getContext('2d'), end = $('orb-done').getContext('2d'), S = 64, dpr = 4, preset = E.r('breathing', S);
     cv.width = cv.height = $('orb-done').width = $('orb-done').height = S * dpr;
+    const tone = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    const darkPage = matchMedia('(prefers-color-scheme: dark)'), pageInk = () => { const b = tone(darkPage.matches ? '--blue-light-rgb' : '--blue-rgb'); return { ring: b, hear: b, mark: b, glow: b }; };
+    const box = { ring: tone('--white-rgb'), hear: tone('--blue-light-rgb'), mark: tone('--white-rgb'), glow: tone('--blue-rgb') };
     let t = 0, prev = performance.now();
     (function frame(now) {
       const idle = reduced.matches || !['welcome', 'done'].includes(cur), c = cur === 'done' ? end : ctx;   // still under Reduce Motion
       if (!idle) t += (now - prev) / 1000 * preset.speed; prev = now;
       c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, S, S);
-      E.p(c, E.M[preset.mode](S, t, preset.opts), true, null);
+      E.mk(c, S, t, { ink: pageInk() });
       if (idle) orbWake = () => requestAnimationFrame(frame); else requestAnimationFrame(frame);
     })(prev);
     demoOrb = (canvas, state, secs) => {   // the box's orb: its size, scale and state presets
       const c = canvas.getContext('2d'), p = E.r(state, S); if (canvas.width !== S * 2) canvas.width = canvas.height = S * 2;
-      c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, S, S); E.p(c, E.M[p.mode](S, reduced.matches ? 0 : secs * p.speed, p.opts), true, null);
+      c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, S, S); E.mk(c, S, reduced.matches ? 0 : secs * p.speed, { state, level: state === 'listening' ? .5 + .4 * Math.sin(secs * 5) : 0, ink: box });
     };
     if (demos[cur]) playDemo();
   } catch (e) {}

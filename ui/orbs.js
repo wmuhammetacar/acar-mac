@@ -835,6 +835,39 @@ function resolvePreset(state, size) {
 }
 export { MODE_FRAMES as M, paintFrame as p, resolvePreset as r };
 
+// The Acar indicator: the brand symbol (docs/brand/acar-mark.svg) inside a ring of short dashes.
+// state 'listening': the dashes stretch with level (0..1); 'solving': a dim ring with one bright dot orbiting; otherwise it breathes.
+// ink: rgb channel strings { ring, hear, mark, glow }.
+const MARK_D = 'M 6 208 Q -3 208 1 199 L 15 166 Q 20 155 32 155 L 62 155 Q 90 155 104 130 L 158 24 Q 170 0 192 0 Q 214 0 226 24 L 290 194 Q 295 208 280 208 L 238 208 Q 226 208 222 196 L 194 94 Q 187 74 179 94 L 142 196 Q 137 208 122 208 Z';
+let markPath;
+function acarMark(g, S, time, { state = 'breathing', level = 0, ink }) {
+  markPath ??= new Path2D(MARK_D);
+  const rgba = (c, a) => `rgba(${c},${a})`, c = S / 2, R = S * .4, N = 36, hear = state === 'listening', think = state === 'solving';
+  level = Math.min(1, Math.max(0, level));
+  g.lineCap = 'round';
+  for (let i = 0; i < N; i++) {
+    const a = i / N * Math.PI * 2 - Math.PI / 2;
+    const wob = .5 + .5 * Math.sin(time * 2.1 + i * 1.7) * Math.sin(time * 1.3 + i * .9);
+    const len = hear ? S * (.035 + .09 * level * wob + .02 * wob) : S * (.04 + (think ? 0 : .012 * Math.sin(time * .9)));
+    const alpha = hear ? .55 + .45 * wob : think ? .22 : .38 + .12 * Math.sin(time * .9);
+    g.strokeStyle = rgba(hear ? ink.hear : ink.ring, alpha); g.lineWidth = S * .028;
+    g.beginPath(); g.moveTo(c + Math.cos(a) * (R - len / 2), c + Math.sin(a) * (R - len / 2));
+    g.lineTo(c + Math.cos(a) * (R + len / 2), c + Math.sin(a) * (R + len / 2)); g.stroke();
+  }
+  if (think) {   // the orbiting dot leaves a short fading arc behind it
+    const a = time * 1.6 - Math.PI / 2;
+    for (let k = 0; k < 10; k++) { g.strokeStyle = rgba(ink.hear, .5 * (1 - k / 10)); g.lineWidth = S * .03;
+      g.beginPath(); g.arc(c, c, R, a - (k + 1) * .09, a - k * .09); g.stroke(); }
+    g.fillStyle = rgba(ink.mark, 1); g.shadowColor = rgba(ink.hear, .9); g.shadowBlur = S * .12;
+    g.beginPath(); g.arc(c + Math.cos(a) * R, c + Math.sin(a) * R, S * .045, 0, Math.PI * 2); g.fill(); g.shadowBlur = 0;
+  }
+  const w = S * .38, k = w / 296;
+  g.save(); g.translate(c - w / 2 + k * 3, c - 208 * k / 2 + S * .01); g.scale(k, k);
+  if (hear) { g.shadowColor = rgba(ink.glow, .6 + .4 * level); g.shadowBlur = 40 + 60 * level; }
+  g.fillStyle = rgba(ink.mark, think ? .92 : 1); g.fill(markPath); g.restore();
+}
+export { acarMark as mk };
+
 // ── Acar, not part of the thinking-orbs engine: Markdown and TeX math for every answer (the box, its agent card, the Agent view and shelf) ──
 // TeX → MathML, drawn by WebKit's own math layout: the subset short answers use. Anything else throws and shows the source.
 const MML = 'http://www.w3.org/1998/Math/MathML';

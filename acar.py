@@ -1375,8 +1375,9 @@ def picks():
     """{key: (label, {option label: value})} for each choice setting, read from the page."""
     with open(os.path.join(os.path.dirname(ME), 'ui', 'settings.html')) as f:
         page = f.read()
-    return {k: (html.unescape(b), {html.unescape(l): v for v, l in re.findall(r'<button data-v="([^"]+)">([^<]+)</button>', btns)})
-            for b, k, btns in re.findall(r'<b[^>]*>([^<]+)</b>(?:<span[^>]*>.*?</span>)?</div><div class="seg" data-k="(\w+)">((?:<button[^>]*>[^<]*</button>)+)', page)}
+    name = lambda l: html.unescape(re.sub(r'<(i|small)\b[^>]*>.*?</\1>|<[^>]+>', '', l)).strip()   # a card's badge and plan line are not its name
+    return {k: (html.unescape(b), {name(l): v for v, l in re.findall(r'<button data-v="([^"]+)"[^>]*>(.*?)</button>', btns)})
+            for b, k, btns in re.findall(r'<b[^>]*>([^<]+)</b>(?:<span[^>]*>.*?</span>)?</div><div class="seg(?: cards)?" data-k="(\w+)">((?:<button[^>]*>.*?</button>)+)</div>', page)}
 
 
 def set_switch(words, on):

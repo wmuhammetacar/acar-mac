@@ -1,6 +1,7 @@
-<h1 align="center">Acar</h1>
-
-<p align="center"><b>Your whole Mac, one sentence away.</b></p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.png">
+  <img src="docs/hero-light.png" alt="Acar. Your whole Mac, one sentence away. Hold control, option and space." width="100%">
+</picture>
 
 <p align="center">
   Hold <kbd>⌃ control</kbd> <kbd>⌥ option</kbd> <kbd>space</kbd>, say what you need, let go.<br>
@@ -17,6 +18,8 @@
 
 ## Circle it. Ask about it.
 
+<img src="docs/feature-circle.jpg" width="100%" alt="Illustration: a plant circled on screen, Acar answers that it is a Monstera">
+
 *"What is this?"* Hold the shortcut, circle anything on your screen and ask. Acar looks at what you circled and answers.
 Works on photos, pages, code, anything you can see.
 
@@ -27,17 +30,21 @@ Works on photos, pages, code, anything you can see.
 <table>
   <tr>
     <td width="50%" valign="top">
+      <img src="docs/feature-arrange.jpg" width="100%" alt="Illustration: Spotify moves left and Chrome right">
       <h3>Arrange windows</h3>
       <i>"Spotify on the left, Chrome on the right."</i><br>
       Acar moves and sizes your windows in one go.
     </td>
     <td width="50%" valign="top">
+      <img src="docs/feature-pdf.jpg" width="100%" alt="Illustration: three photos become one PDF">
       <h3>Hand off a job</h3>
       <i>"Turn these photos into one PDF."</i><br>
       An agent does the whole job in the background and hands you the file.
     </td>
   </tr>
 </table>
+
+<sub>Images are design illustrations of the features.</sub>
 
 ## Install
 

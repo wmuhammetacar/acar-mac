@@ -74,10 +74,19 @@ make_keychain() {   # a fresh keychain and signing identity, so permissions surv
     { security delete-keychain "$KC" 2>/dev/null || true; rm -f "$KCPW" || true; }
   rm -rf "$K"
 }
+# A valid Apple Development or Developer ID certificate (Xcode makes one for a signed-in Apple ID) is the steadiest choice:
+# trusted, so codesign finds it in the login keychain without Acar's own keychain, and permissions survive every rebuild.
+# A revoked one still lists as valid, but macOS kills what it signed (and may remove the app): sign a copy of true with each
+# candidate and keep the first whose copy runs.
+DEV=
+for c in $(security find-identity -v -p codesigning 2>/dev/null | awk '/"(Developer ID Application|Apple Development): /{print $2}'); do
+  cp /usr/bin/true "$STAGE/probe" && codesign -s "$c" --force "$STAGE/probe" 2>/dev/null && "$STAGE/probe" 2>/dev/null && { DEV=$c; break; }
+done
+rm -f "$STAGE/probe"
 ID=
-[ -e "$KC" ] || { ID=$(identity); [ -z "$ID" ] || security dump-keychain -a 2>/dev/null |
+[ -n "$DEV" ] || [ -e "$KC" ] || { ID=$(identity); [ -z "$ID" ] || security dump-keychain -a 2>/dev/null |
   awk '/^keychain:/{k=0} /description: a\.p12$/{k=1} k && /description: (.*, )?apple:/{f=1} END{exit !f}' || ID=; }
-if [ -z "$ID" ]; then
+if [ -z "$DEV" ] && [ -z "$ID" ]; then
   [ -e "$KC" ] || make_keychain
   if [ -e "$KC" ]; then
     PW=$(keychain_password) || PW=
@@ -90,7 +99,9 @@ if [ -z "$ID" ]; then
   fi
 fi
 # The keychain is named to codesign, never added to the user's search list: that list stays theirs.
-if [ -e "$KC" ]; then codesign -s "${ID:--}" --force -k "$KC" "$APP"; else codesign -s "${ID:--}" --force "$APP"; fi
+if [ -n "$DEV" ]; then codesign -s "$DEV" --force "$APP"
+elif [ -e "$KC" ] && [ -n "$ID" ]; then codesign -s "$ID" --force --keychain "$KC" "$APP" || codesign -s - --force "$APP"   # an untrusted self-made key: ad hoc rather than no app
+else codesign -s "${ID:--}" --force "$APP"; fi
 # Remove quarantine so Gatekeeper doesn't block on first run
 xattr -cr "$APP"
 FAILURE=63   # install

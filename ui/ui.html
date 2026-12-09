@@ -490,11 +490,15 @@
   let visible = true;
   let preset = E.r('breathing', S), state = 'breathing', boost = 1, t = 0, prev = performance.now();
   const setState = s => { if (s !== state) { state = s; preset = E.r(s, S); } };
+  // The Acar indicator (orbs.js acarMark): white symbol, dashes that follow the voice, a dot that orbits while it works.
+  const tone = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const ink = { ring: tone('--white-rgb'), hear: tone('--blue-light-rgb'), mark: tone('--white-rgb'), glow: tone('--blue-rgb') };
+  const mark = (g, time) => E.mk(g, S, time, { state, level: state === 'listening' ? (boost - .5) / 2.5 : 0, ink });
   (function frame(now) {
     if (visible) {
       t += Math.min(0.05, (now - prev) / 1000) * preset.speed * boost * (reduced.matches ? 0 : 1);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, S, S);
-      E.p(ctx, E.M[preset.mode](S, t, preset.opts), true, null);
+      mark(ctx, t);
     }
     prev = now;
     setTimeout(() => requestAnimationFrame(frame), visible && !reduced.matches ? 0 : 250);

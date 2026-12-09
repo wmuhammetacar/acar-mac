@@ -81,7 +81,7 @@ esac''')
                 self.assertEqual('set-key-partition-list -S apple-tool:,apple: -s -k ' + str(password) + ' ' + str(kc) in log, created, log)
                 self.assertEqual(('unlock-keychain -p ' + str(password) + ' ' + str(kc)) in log, expected == 'OWN', log)
                 self.assertNotIn('list-keychains', log)   # the user's keychain search list is never rewritten
-                self.assertEqual(('-s ' + expected + ' --force -k ' + str(kc)) in log, kc.exists(), log)   # codesign is pointed at the keychain instead
+                self.assertEqual(('-s ' + expected + ' --force --keychain ' + str(kc)) in log, kc.exists(), log)   # codesign is pointed at the keychain instead
 
     def test_build_failure_steps_keep_entire_installed_app(self):
         home = self.root / 'home'; app = home / 'Applications/Acar.app/Contents'

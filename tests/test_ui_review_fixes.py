@@ -125,7 +125,8 @@ if (sent?.dictationHistory !== true || button.textContent !== 'History') process
         start = self.onboarding.index("    const cv = $('orb')")
         loop = self.onboarding[start:self.onboarding.index('})(prev);', start) + len('})(prev);')]
         node(self, r'''const run = (isReduced, page) => { let frames = 0, timers = 0, painted = 0;
-const canvas2d = { setTransform() {}, clearRect() {} }, $ = () => ({ getContext: () => canvas2d }), E = { r: () => ({ mode: 'm', speed: 1, opts: {} }), M: { m: () => ({}) }, p: () => painted++ };
+const canvas2d = { setTransform() {}, clearRect() {} }, $ = () => ({ getContext: () => canvas2d }), E = { r: () => ({ mode: 'm', speed: 1, opts: {} }), M: { m: () => ({}) }, p: () => painted++, mk: () => painted++ };
+globalThis.matchMedia = () => ({ matches: false }); globalThis.getComputedStyle = () => ({ getPropertyValue: () => '' }); globalThis.document = { documentElement: {} };
 globalThis.requestAnimationFrame = () => frames++; globalThis.setTimeout = () => timers++;
 let reduced = { matches: isReduced }, cur = page, orbWake = null;
 ''' + loop + r'''

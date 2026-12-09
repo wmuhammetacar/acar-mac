@@ -7504,10 +7504,31 @@ final class MenuBar: NSObject, NSMenuDelegate {
     let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     override init() {
         super.init()
-        item.button?.image = NSImage(systemSymbolName: "waveform", accessibilityDescription: "Acar")
+        item.button?.image = MenuBar.mark(height: 13)
         let m = NSMenu(); m.delegate = self; item.menu = m
         item.isVisible = Prefs.bool("menuIcon")
         paint()
+    }
+    // The Acar symbol (docs/brand/acar-mark.svg) as a template image, so the menu bar tints it like a system icon.
+    static func mark(height: CGFloat) -> NSImage {
+        let scale = height / 208, size = NSSize(width: (296 * scale).rounded(.up), height: height)
+        let image = NSImage(size: size, flipped: true) { _ in
+            let p = NSBezierPath(); var at = CGPoint.zero
+            func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: (x + 3) * scale, y: y * scale) }
+            func move(_ x: CGFloat, _ y: CGFloat) { at = pt(x, y); p.move(to: at) }
+            func line(_ x: CGFloat, _ y: CGFloat) { at = pt(x, y); p.line(to: at) }
+            func quad(_ cx: CGFloat, _ cy: CGFloat, _ x: CGFloat, _ y: CGFloat) {   // quadratic → cubic
+                let c = pt(cx, cy), e = pt(x, y)
+                p.curve(to: e, controlPoint1: CGPoint(x: at.x + 2 / 3 * (c.x - at.x), y: at.y + 2 / 3 * (c.y - at.y)),
+                        controlPoint2: CGPoint(x: e.x + 2 / 3 * (c.x - e.x), y: e.y + 2 / 3 * (c.y - e.y))); at = e
+            }
+            move(6, 208); quad(-3, 208, 1, 199); line(15, 166); quad(20, 155, 32, 155); line(62, 155); quad(90, 155, 104, 130)
+            line(158, 24); quad(170, 0, 192, 0); quad(214, 0, 226, 24); line(290, 194); quad(295, 208, 280, 208); line(238, 208)
+            quad(226, 208, 222, 196); line(194, 94); quad(187, 74, 179, 94); line(142, 196); quad(137, 208, 122, 208); p.close()
+            NSColor.black.setFill(); p.fill(); return true
+        }
+        image.isTemplate = true; image.accessibilityDescription = "Acar"
+        return image
     }
     func paint() { item.button?.appearsDisabled = Prefs.bool("paused"); item.button?.title = meeting.running ? " ·" : ""; item.length = meeting.running ? 38 : NSStatusItem.squareLength }
     static let translations: [String: [String: String]] = {
