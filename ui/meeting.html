@@ -3,7 +3,7 @@
 <!-- Meeting Copilot panel. Acar.swift calls window.meeting.* and gets {do: …} messages back. States: nudge · prep · live · ended. -->
 <style>
 /*TOKENS*/
-:root{color-scheme:dark;--fg:rgb(var(--gray-96-rgb));--fg2:rgb(var(--gray-63-rgb));--fg3:rgb(var(--gray-56-rgb));--card:rgba(var(--white-rgb),.06);--card2:rgba(var(--white-rgb),.1);--line:rgba(var(--white-rgb),.12);--accent:rgb(var(--blue-rgb));
+:root{color-scheme:dark;--fg:rgb(var(--gray-96-rgb));--fg2:rgb(var(--mist-1-rgb));--fg3:rgb(var(--mist-2-rgb));--card:rgba(var(--white-rgb),.06);--card2:rgba(var(--white-rgb),.1);--line:rgba(var(--white-rgb),.12);--accent:rgb(var(--blue-rgb)); --accent-text:rgb(var(--blue-light-rgb));
   /* motion: the same tokens in every page and in Acar.swift's Motion (Plip's ease and Island spring, MIT, licenses/Plip.txt) */
   --t-fast:120ms;--t-base:200ms;--t-slow:280ms;--ease:cubic-bezier(.32,.72,0,1);--spring:linear(0, .057, .184, .334, .48, .61, .717, .801, .865, .912, .946, .969, .984, .993, .999, 1.002, 1)}
 *{box-sizing:border-box}
@@ -50,7 +50,7 @@ body.saved #pillow::after{content:"";position:absolute;right:5px;top:5px;width:4
 .icon{width:26px;height:26px;padding:0;flex:none}
 .icon svg{display:block;width:14px;height:14px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
 .icon svg.solid{fill:currentColor;stroke:none}
-#close.done{width:auto;padding:0 10px;font-weight:600;color:var(--accent)}#close.done svg{display:none}#close.done::after{content:'Done'}   /* prep: notes autosave, so closing reads as finishing, not discarding */
+#close.done{width:auto;padding:0 10px;font-weight:600;color:var(--accent-text)}#close.done svg{display:none}#close.done::after{content:'Done'}   /* prep: notes autosave, so closing reads as finishing, not discarding */
 
 /* nudge: the small "call soon" card */
 html:has(#nudge:not([hidden])){min-width:var(--panel-width,340px);overflow:hidden}   /* lays out at full width while the nudge is still a corner blob */
@@ -140,7 +140,7 @@ h1{font-size:17px;font-weight:600;letter-spacing:-.3px;margin:0}
 .line .text{flex:1;min-width:0;overflow-wrap:anywhere}
 .line .text b{font-weight:500;color:var(--fg3);-webkit-user-select:none;user-select:none}
 .line.mine .text{color:var(--fg2)}
-.line.asked .t{color:var(--accent)}
+.line.asked .t{color:var(--accent-text)}
 .line.live .text{color:var(--fg3)}
 .lineask{position:absolute;right:6px;top:3px;font-size:11px;padding:2px 9px;opacity:0;-webkit-user-select:none;user-select:none}
 .line.hover .lineask,.lineask:focus-visible{opacity:1}

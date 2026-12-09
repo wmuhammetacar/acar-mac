@@ -10,9 +10,15 @@
   --gray-39-rgb: 99,99,102; --gray-28-rgb: 72,72,74; --gray-24-rgb: 60,60,66; --gray-23-rgb: 58,58,60;
   --gray-17-rgb: 42,42,44; --gray-15-rgb: 37,37,39; --gray-12-rgb: 30,30,34; --gray-11-rgb: 29,29,31;
   --gray-7-rgb: 18,18,20; --gray-6-rgb: 16,16,19;
-  --blue-rgb: 10,132,255; --blue-hover-rgb: 43,149,255; --blue-light-rgb: 61,155,255; --blue-dark-rgb: 0,107,214;
-  --blue-dark-hover-rgb: 0,112,223; --link-rgb: 0,102,204; --sky-rgb: 100,181,255; --sky-2-rgb: 100,176,255;
-  --cyan-rgb: 100,210,255; --teal-rgb: 48,176,199; --indigo-rgb: 94,92,230; --glow-rgb: 120,140,255; --glow-dark-rgb: 110,130,255;
+  --ink-1-rgb: 23,25,29; --ink-2-rgb: 65,71,80; --ink-3-rgb: 85,94,107; --ink-4-rgb: 116,124,136; --ink-5-rgb: 160,166,175;
+  --mist-1-rgb: 200,205,213; --mist-2-rgb: 168,176,188; --mist-3-rgb: 230,232,236; --mist-4-rgb: 226,235,255;
+  --night-1-rgb: 16,18,22; --night-2-rgb: 24,26,30; --night-3-rgb: 27,30,35; --night-4-rgb: 34,37,42; --night-5-rgb: 41,45,51;
+  --night-6-rgb: 48,52,58; --night-7-rgb: 100,108,120; --night-sel-rgb: 37,56,88;
+  --ok-day-rgb: 23,99,58; --ok-night-rgb: 121,216,160; --warn-day-rgb: 138,70,0; --warn-night-rgb: 255,185,112;
+  --danger-day-rgb: 180,35,50; --danger-night-rgb: 255,154,165;
+  --blue-rgb: 10,92,255; --blue-hover-rgb: 46,116,255; --blue-light-rgb: 131,177,255; --blue-dark-rgb: 0,75,203;
+  --blue-dark-hover-rgb: 0,62,169; --link-rgb: 0,75,203; --blue-pale-rgb: 160,195,255; --sky-rgb: 100,181,255; --sky-2-rgb: 100,176,255;
+  --cyan-rgb: 100,210,255; --teal-rgb: 48,176,199; --indigo-rgb: 94,92,230; --glow-rgb: 10,92,255; --glow-dark-rgb: 64,120,255;
   --purple-rgb: 191,90,242; --pink-rgb: 255,55,95; --pink-light-rgb: 255,122,138;
   --red-rgb: 255,69,58; --red-light-rgb: 255,105,97; --red-soft-rgb: 255,138,128; --red-pale-rgb: 255,180,173;
   --red-dark-rgb: 201,43,36; --red-deep-rgb: 215,0,21;
@@ -22,21 +28,23 @@
   --brown-rgb: 162,132,94; --slate-rgb: 170,182,196; --slate-dark-rgb: 59,65,74;
 
   /* Settings and setup follow the system appearance: light here, dark below. Text on white uses the deep system colours (≥4.5:1). */
-  --fg: rgb(var(--gray-11-rgb)); --fg2: rgb(var(--gray-44-rgb)); --fg3: rgb(var(--gray-44-rgb)); --accent: rgb(var(--blue-rgb));
+  --fg: rgb(var(--ink-1-rgb)); --fg2: rgb(var(--ink-2-rgb)); --fg3: rgb(var(--ink-3-rgb)); --accent: rgb(var(--blue-dark-rgb));
+  --accent-hover: rgb(var(--blue-dark-hover-rgb)); --on-accent: rgb(var(--white-rgb)); --link: rgb(var(--link-rgb));
   --card: rgb(var(--white-rgb)); --bg: rgb(var(--gray-96-rgb)); --ctl: rgb(var(--white-rgb)); --well: rgba(var(--black-rgb),.045);
-  --line: rgba(var(--black-rgb),.08); --side: rgba(var(--white-rgb),.28); --sel: rgba(var(--black-rgb),.06);
+  --line: rgba(var(--black-rgb),.08); --side: rgba(var(--white-rgb),.28); --sel: rgb(var(--mist-4-rgb));
   --green: rgb(var(--green-day-rgb)); --track: rgba(var(--gray-48-rgb),.24);
-  --ok-text: rgb(var(--green-deep-rgb)); --warn: rgb(var(--orange-deep-rgb)); --danger: rgb(var(--red-deep-rgb));
+  --ok-text: rgb(var(--ok-day-rgb)); --warn: rgb(var(--warn-day-rgb)); --danger: rgb(var(--danger-day-rgb));
   --on: rgb(var(--white-rgb)); --pop: rgba(var(--white-rgb),.96);
-  --key-top: rgb(var(--gray-99-rgb)); --key-bot: rgb(var(--gray-91-rgb)); --key-edge: rgba(var(--black-rgb),.16);
+  --key-top: rgb(var(--white-rgb)); --key-bot: rgb(var(--mist-3-rgb)); --key-edge: rgb(var(--ink-5-rgb));
   --glow: rgba(var(--glow-rgb),.28); --field: rgb(var(--white-rgb));
 }
 @media (prefers-color-scheme: dark) { :root {
-  --fg: rgb(var(--gray-96-rgb)); --fg2: rgb(var(--gray-63-rgb)); --fg3: rgb(var(--gray-60-rgb));
-  --card: rgb(var(--gray-17-rgb)); --bg: rgb(var(--gray-11-rgb)); --ctl: rgba(var(--white-rgb),.1); --well: rgba(var(--white-rgb),.07);
-  --line: rgba(var(--white-rgb),.08); --side: rgba(var(--black-rgb),.12); --sel: rgba(var(--white-rgb),.08); --track: rgba(var(--gray-48-rgb),.36);
-  --ok-text: rgb(var(--green-day-rgb)); --warn: rgb(var(--orange-rgb)); --danger: rgb(var(--red-rgb));
-  --on: rgb(var(--gray-39-rgb)); --pop: rgba(var(--gray-17-rgb),.96);
-  --key-top: rgb(var(--gray-23-rgb)); --key-bot: rgb(var(--gray-17-rgb)); --key-edge: rgba(var(--black-rgb),.55);
-  --glow: rgba(var(--glow-dark-rgb),.22); --field: rgba(var(--white-rgb),.07);
+  --fg: rgb(var(--gray-96-rgb)); --fg2: rgb(var(--mist-1-rgb)); --fg3: rgb(var(--mist-2-rgb));
+  --accent: rgb(var(--blue-light-rgb)); --accent-hover: rgb(var(--blue-pale-rgb)); --on-accent: rgb(var(--night-1-rgb)); --link: rgb(var(--blue-light-rgb));
+  --card: rgb(var(--night-4-rgb)); --bg: rgb(var(--night-2-rgb)); --ctl: rgba(var(--white-rgb),.1); --well: rgba(var(--white-rgb),.07);
+  --line: rgba(var(--white-rgb),.08); --side: rgba(var(--black-rgb),.12); --sel: rgb(var(--night-sel-rgb)); --track: rgba(var(--gray-48-rgb),.36);
+  --ok-text: rgb(var(--ok-night-rgb)); --warn: rgb(var(--warn-night-rgb)); --danger: rgb(var(--danger-night-rgb));
+  --on: rgb(var(--gray-39-rgb)); --pop: rgba(var(--night-5-rgb),.96);
+  --key-top: rgb(var(--night-6-rgb)); --key-bot: rgb(var(--night-2-rgb)); --key-edge: rgb(var(--night-7-rgb));
+  --glow: rgba(var(--glow-dark-rgb),.22); --field: rgb(var(--night-3-rgb));
 } }
